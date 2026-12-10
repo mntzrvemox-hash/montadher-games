@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="منتظر وأولاده">
+<title>منتظر وأولاده — ألعاب اللمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0f19;
+  --surface: #131a2a;
+  --surface-2: #1b253b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: rgba(255,255,255,0.09);
+  --primary: #6366f1;
+  --primary-2: #8b5cf6;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --shadow: 0 12px 32px rgba(0,0,0,0.38);
+}
+
+body.light {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(15,23,42,0.1);
+  --shadow: 0 10px 26px rgba(15,23,42,0.08);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  transition: background 0.25s, color 0.25s;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.brand-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  box-shadow: 0 6px 18px rgba(99,102,241,0.35);
+}
+
+.brand-title {
+  font-weight: 900;
+  font-size: 1.08rem;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.14s, background 0.2s;
+}
+
+.icon-btn:active { transform: scale(0.95); }
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 16px 48px;
+}
+
+.hero {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, var(--surface)), color-mix(in srgb, var(--primary-2) 16%, var(--surface)));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 13px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.14s, opacity 0.2s;
+}
+
+.btn:active { transform: scale(0.96); }
+.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
+.btn-accent { background: var(--accent); color: #111827; }
+.btn-success { background: var(--success); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 10px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.grid-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 12px;
+}
+
+.game-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 15px;
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.16s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.game-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+.game-card:active { transform: scale(0.98); }
+
+.game-emoji { font-size: 1.8rem; }
+.game-name { font-weight: 900; font-size: 1rem; }
+.game-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+
+.players-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.input {
+  flex: 1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 13px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.input:focus { border-color: var(--primary); }
+
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.podium-slot {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.podium-slot.rank-1 { border-color: #f59e0b; background: color-mix(in srgb, #f59e0b 14%, var(--surface-2)); }
+.podium-slot.rank-2 { border-color: #94a3b8; }
+.podium-slot.rank-3 { border-color: #b45309; }
+
+.player-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.player-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.av-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.badge-title {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.score-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.score-val {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.timer-wrap {
+  margin: 10px 0 14px;
+}
+
+.timer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.timer-bar-bg {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--success);
+  transition: width 0.25s linear, background 0.25s;
+}
+
+.timer-bar.warn { background: var(--accent); }
+.timer-bar.danger { background: var(--danger); }
+
+.pulse-danger {
+  animation: pulseWarn 0.45s infinite alternate;
+}
+
+@keyframes pulseWarn {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-danger { animation: none; }
+}
+
+canvas.board {
+  width: 100%;
+  max-width: 560px;
+  height: 300px;
+  display: block;
+  margin: 10px auto;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  touch-action: none;
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.color-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.6);
+  cursor: pointer;
+}
+
+.color-dot.active { transform: scale(1.18); box-shadow: 0 0 0 2px var(--primary); }
+
+.winner-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.choice-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0,0,0,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<header class="topbar">
+  <div class="brand" onclick="goHome()">
+    <div class="brand-badge">🎲</div>
+    <div>
+      <div class="brand-title">منتظر وأولاده</div>
+      <div class="brand-sub">ألعاب اللمة والجلسات</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+    <button class="icon-btn" onclick="toggleFullscreen()">⛶</button>
+  </div>
+</header>
+
+<main class="container">
+  <section id="home-view">
+    <div class="hero">
+      <div>
+        <h1>جلسة منتظر وأولاده</h1>
+        <p>ألعاب جماعية سريعة على جهاز واحد مع نقاط، ألقاب، ومنصة تتويج.</p>
+      </div>
+      <div class="hero-btns">
+        <button class="btn btn-accent" onclick="whoGoesFirst()">🎲 منو يبدأ؟</button>
+        <button class="btn btn-ghost" onclick="resetScores()">🔄 تصفير النقاط</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <span>👥 اللاعبون والنقاط</span>
+        <span id="player-count" style="color:var(--muted);font-size:0.85rem;"></span>
+      </div>
+      <div class="players-row">
+        <input id="player-input" class="input" type="text" placeholder="اكتب اسم لاعب جديد..." onkeydown="if(event.key==='Enter')addPlayer()">
+        <button class="btn btn-primary" onclick="addPlayer()">إضافة</button>
+      </div>
+      <div id="podium" class="podium"></div>
+      <div id="player-list" class="player-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title"><span>🎮 اختر لعبة</span></div>
+      <div id="games-grid" class="grid-games"></div>
+    </div>
+  </section>
+
+  <section id="game-view" class="hidden">
+    <div style="margin-bottom:12px;">
+      <button class="btn btn-ghost btn-sm" onclick="goHome()">⬅ رجوع للقائمة</button>
+    </div>
+    <div id="game-stage" class="card"></div>
+  </section>
+</main>
+
+<div id="modal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div id="modal-emoji" style="font-size:2.6rem;margin-bottom:8px;">🎲</div>
+    <h2 id="modal-title" style="margin:0 0 8px;font-size:1.3rem;"></h2>
+    <p id="modal-body" style="margin:0 0 16px;color:var(--muted);"></p>
+    <button class="btn btn-primary" onclick="closeModal()">تمام</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'montadher_sons_state_v2';
+const AVATARS = ['🦁','🦊','🐼','🐯','🦅','🐺','🐙','🦄','🐉','🎯'];
+const COLORS = ['#0f172a','#ef4444','#2563eb','#16a34a','#eab308','#9333ea'];
+
+const IRAQI_FOODS = ['مسكوف','دولمة','قوزي','كبة حلب','باجة','برياني عراقي','تشريب لحم','كاهي وقيمر','سمك مازكوف','بورك'];
+const IRAQI_PLACES = ['ملوية سامراء','شارع المتنبي','بغداد','أربيل','بابل','النجف الأشرف','كربلاء','البصرة','أهوار العراق','العمادية'];
+const IRAQI_CHARS = ['يونس محمود','المتنبي','زها حديد','بدر شاكر السياب','كاظم الساهر','ناظم الغزالي','جواد سليم','عدنان درجال'];
+
+const GAMES = [
+  { id:'mafia', name:'مافيا اللمة', emoji:'🕵️', desc:'مواطنون ضد المافيا والنقاش والحكم.', timed:false },
+  { id:'bara', name:'برا السالفة', emoji:'🎭', desc:'الكل يعرف الكلمة إلا واحد يحاول يترقع!', timed:false },
+  { id:'spy', name:'المخفي', emoji:'🕶️', desc:'اكتشف منو ما يعرف المكان أو الفئة.', timed:false },
+  { id:'bomb', name:'القنبلة الموقوتة', emoji:'💣', desc:'جاوب بسرعة وسلم الجهاز قبل الانفجار.', timed:false },
+  { id:'draw', name:'ارسم وخمّن', emoji:'🎨', desc:'ارسم الكلمة العراقية أو العامة والبقية يخمنون.', timed:true, sec:45 },
+  { id:'letters', name:'أسماء بحرف', emoji:'🔤', desc:'اذكر أسرع كلمات تبدأ بالحرف المطلوب.', timed:true, sec:30 },
+  { id:'headsup', name:'على راسك', emoji:'📱', desc:'خمن الكلمة أو الشخصية من تلميحات ربعك.', timed:true, sec:40 },
+  { id:'who', name:'من أنا؟', emoji:'❓', desc:'أسئلة نعم أو لا لمعرفة الشخصية أو الشيء.', timed:true, sec:45 },
+  { id:'truth', name:'صراحة أو تحدي', emoji:'🔥', desc:'سؤال صريح أو تحدي خفيف للجلسة.', timed:false },
+  { id:'fast', name:'تحدي السرعة', emoji:'⚡', desc:'أسرع إجابة أو فعل قبل ما يخلص الوقت.', timed:false },
+  { id:'story', name:'سلسلة القصة', emoji:'📖', desc:'كل لاعب يضيف جملة لبناء قصة تضحك.', timed:false },
+  { id:'trivia', name:'ثقافة ومعلومات', emoji:'🧠', desc:'أسئلة متنوعة ومعلومات عراقية وعامة.', timed:false }
+];
+
+let state = loadState();
+let soundOn = state.soundOn ?? true;
+let currentGame = null;
+let timerInterval = null;
+let timeLeft = 0;
+let timerPaused = false;
+let timerTotal = 30;
+let drawCtx = null;
+let drawing = false;
+let brushColor = COLORS[0];
+let brushSize = 5;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.players) && parsed.players.length) return parsed;
+    }
+  } catch (e) {}
+  return {
+    theme: 'dark',
+    soundOn: true,
+    players: [
+      { id: 1, name: 'منتظر', avatar: '🦁', score: 0 },
+      { id: 2, name: 'علي', avatar: '🦊', score: 0 },
+      { id: 3, name: 'حيدر', avatar: '🐼', score: 0 }
+    ]
+  };
+}
+
+function saveState() {
+  state.soundOn = soundOn;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function applyTheme() {
+  document.body.classList.toggle('light', state.theme === 'light');
+  document.getElementById('theme-btn').textContent = state.theme === 'light' ? '☀️' : '🌙';
+  document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  saveState();
+  applyTheme();
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  saveState();
+  applyTheme();
+  if (soundOn) beep(660, 0.08);
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+}
+
+function beep(freq = 520, dur = 0.09, type = 'sine') {
+  if (!soundOn) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.value = 0.08;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur);
+    setTimeout(() => ctx.close(), (dur + 0.05) * 1000);
+  } catch (e) {}
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const cols = ['#6366f1','#f59e0b','#10b981','#ef4444','#ec4899','#06b6d4'];
+  const pieces = Array.from({ length: 75 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 140,
+    w: 7 + Math.random() * 7,
+    h: 4 + Math.random() * 6,
+    vy: 2.5 + Math.random() * 4,
+    vx: -2 + Math.random() * 4,
+    rot: Math.random() * Math.PI * 2,
+    vr: -0.12 + Math.random() * 0.24,
+    color: cols[Math.floor(Math.random() * cols.length)]
+  }));
+  let frames = 0;
+  function step() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frames++;
+    if (frames < 95) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(step);
+}
+
+function getTitleForScore(score, isLeader) {
+  if (isLeader && score > 0) return 'بطل اللمة 🏅';
+  if (score >= 5) return 'صياد النقاط 🎯';
+  if (score >= 2) return 'نجم التحدي ⭐';
+  return 'لاعب نشط';
+}
+
+function addPlayer() {
+  const input = document.getElementById('player-input');
+  const name = input.value.trim();
+  if (!name) return;
+  const avatar = AVATARS[state.players.length % AVATARS.length];
+  state.players.push({ id: Date.now(), name, avatar, score: 0 });
+  input.value = '';
+  saveState();
+  renderPlayers();
+  beep(580, 0.08);
+}
+
+function cycleAvatar(id) {
+  const p = state.players.find(x => x.id === id);
+  if (!p) return;
+  const idx = AVATARS.indexOf(p.avatar);
+  p.avatar = AVATARS[(idx + 1) % AVATARS.length];
+  saveState();
+  renderPlayers();
+  beep(620, 0.06);
+}
+
+function adjustScore(id, delta) {
+  const p = state.players.find(x => x.id === id);
+  if (!p) return;
+  p.score = Math.max(0, p.score + delta);
+  saveState();
+  renderPlayers();
+  if (delta > 0) {
+    beep(780, 0.12, 'triangle');
+    launchConfetti();
+  } else {
+    beep(320, 0.08);
+  }
+}
+
+function removePlayer(id) {
+  if (state.players.length <= 2) {
+    openModal('⚠️', 'تنبيه', 'لازم يبقون لاعبين اثنين على الأقل بالجلسة.');
+    return;
+  }
+  state.players = state.players.filter(x => x.id !== id);
+  saveState();
+  renderPlayers();
+}
+
+function resetScores() {
+  state.players.forEach(p => p.score = 0);
+  saveState();
+  renderPlayers();
+  beep(400, 0.1);
+}
+
+function renderPlayers() {
+  document.getElementById('player-count').textContent = `${state.players.length} لاعبين`;
+  const sorted = [...state.players].sort((a, b) => b.score - a.score);
+  const topScore = sorted[0]?.score ?? 0;
+
+  const podium = document.getElementById('podium');
+  const medals = ['🥇', '🥈', '🥉'];
+  podium.innerHTML = [0, 1, 2].map(i => {
+    const p = sorted[i];
+    return `
+      <div class="podium-slot rank-${i + 1}">
+        <div style="font-size:1.35rem;">${medals[i]}</div>
+        <div style="font-weight:900;margin:3px 0;">${p ? `${p.avatar} ${esc(p.name)}` : '—'}</div>
+        <div style="color:var(--muted);font-size:0.82rem;">${p ? `${p.score} نقطة` : 'بانتظار لاعب'}</div>
+      </div>
+    `;
+  }).join('');
+
+  const list = document.getElementById('player-list');
+  list.innerHTML = state.players.map(p => {
+    const isLeader = topScore > 0 && p.score === topScore;
+    const crown = isLeader ? '👑 ' : '';
+    const title = getTitleForScore(p.score, isLeader);
+    return `
+      <div class="player-item">
+        <div class="player-left">
+          <button class="av-btn" title="تغيير الرمز" onclick="cycleAvatar(${p.id})">${p.avatar}</button>
+          <span style="font-weight:800;">${crown}${esc(p.name)}</span>
+          <span class="badge-title">${title}</span>
+        </div>
+        <div class="score-box">
+          <button class="btn btn-ghost btn-sm" onclick="adjustScore(${p.id}, -1)">-</button>
+          <span class="score-val">${p.score}</span>
+          <button class="btn btn-success btn-sm" onclick="adjustScore(${p.id}, 1)">+1</button>
+          <button class="btn btn-ghost btn-sm" onclick="removePlayer(${p.id})">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderGamesGrid() {
+  const grid = document.getElementById('games-grid');
+  grid.innerHTML = GAMES.map(g => `
+    <button class="game-card" onclick="openGame('${g.id}')">
+      <div class="game-emoji">${g.emoji}</div>
+      <div class="game-name">${g.name}</div>
+      <div class="game-desc">${g.desc}</div>
+    </button>
+  `).join('');
+}
+
+function whoGoesFirst() {
+  if (!state.players.length) return;
+  beep(700, 0.1);
+  let i = 0;
+  const rolls = 10;
+  const interval = setInterval(() => {
+    const pick = state.players[i % state.players.length];
+    document.getElementById('modal-emoji').textContent = '🎲';
+    document.getElementById('modal-title').textContent = 'جاري الاختيار...';
+    document.getElementById('modal-body').textContent = `${pick.avatar} ${pick.name}`;
+    document.getElementById('modal').classList.add('open');
+    beep(460 + (i % 5) * 70, 0.05);
+    i++;
+    if (i >= rolls) {
+      clearInterval(interval);
+      const winner = state.players[Math.floor(Math.random() * state.players.length)];
+      document.getElementById('modal-emoji').textContent = winner.avatar;
+      document.getElementById('modal-title').textContent = `البداية عند ${winner.name}!`;
+      document.getElementById('modal-body').textContent = 'يلا نبلش الجولة الأولى.';
+      beep(880, 0.15, 'triangle');
+      launchConfetti();
+    }
+  }, 85);
+}
+
+function openModal(emoji, title, body) {
+  document.getElementById('modal-emoji').textContent = emoji;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').textContent = body;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function goHome() {
+  stopTimer();
+  currentGame = null;
+  document.getElementById('game-view').classList.add('hidden');
+  document.getElementById('home-view').classList.remove('hidden');
+  renderPlayers();
+}
+
+function openGame(id) {
+  stopTimer();
+  const game = GAMES.find(g => g.id === id);
+  if (!game) return;
+  currentGame = game;
+  document.getElementById('home-view').classList.add('hidden');
+  document.getElementById('game-view').classList.remove('hidden');
+  beep(640, 0.08);
+  buildGameStage(game);
+}
+
+function winnerButtonsHtml() {
+  return `
+    <div class="winner-bar">
+      <span style="font-weight:800;font-size:0.88rem;">🏆 تسجيل نقطة للفائز:</span>
+      ${state.players.map(p => `
+        <button class="btn btn-success btn-sm" onclick="awardWinner(${p.id})">${p.avatar} ${esc(p.name)}</button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function awardWinner(id) {
+  adjustScore(id, 1);
+  const p = state.players.find(x => x.id === id);
+  if (p) openModal('🏆', `نقطة لـ ${p.name}!`, `صار رصيده الآن ${p.score} نقطة.`);
+}
+
+function timerHtml(sec) {
+  return `
+    <div class="timer-wrap">
+      <div class="timer-head">
+        <span id="timer-label">الوقت: ${sec} ثانية</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-ghost btn-sm" id="pause-btn" onclick="togglePause()">⏸ إيقاف</button>
+          <button class="btn btn-ghost btn-sm" onclick="restartTimer(${sec})">↺ إعادة</button>
+        </div>
+      </div>
+      <div class="timer-bar-bg">
+        <div id="timer-bar" class="timer-bar"></div>
+      </div>
+    </div>
+  `;
+}
+
+function startTimer(sec) {
+  stopTimer();
+  timerTotal = sec;
+  timeLeft = sec;
+  timerPaused = false;
+  updateTimerUI();
+  timerInterval = setInterval(() => {
+    if (timerPaused) return;
+    timeLeft--;
+    updateTimerUI();
+    if (timeLeft <= 0) {
+      stopTimer();
+      beep(240, 0.35, 'sawtooth');
+      openModal('⏰', 'انتهى الوقت!', 'خلصت الجولة الحالية.');
+    } else if (timeLeft <= 3) {
+      beep(960, 0.08, 'square');
+    } else if (timeLeft <= 8) {
+      beep(740, 0.05, 'sine');
+    }
+  }, 1000);
+}
+
+function togglePause() {
+  timerPaused = !timerPaused;
+  const btn = document.getElementById('pause-btn');
+  if (btn) btn.textContent = timerPaused ? '▶ استئناف' : '⏸ إيقاف';
+  beep(500, 0.06);
+}
+
+function restartTimer(sec) {
+  startTimer(sec);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function updateTimerUI() {
+  const lbl = document.getElementById('timer-label');
+  const bar = document.getElementById('timer-bar');
+  if (!lbl || !bar) return;
+  lbl.textContent = `الوقت: ${Math.max(0, timeLeft)} ثانية`;
+  const pct = Math.max(0, (timeLeft / timerTotal) * 100);
+  bar.style.width = pct + '%';
+  bar.classList.remove('warn', 'danger', 'pulse-danger');
+  if (pct <= 25) bar.classList.add('danger', 'pulse-danger');
+  else if (pct <= 55) bar.classList.add('warn');
+}
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function buildGameStage(game) {
+  const stage = document.getElementById('game-stage');
+  const allWords = [...IRAQI_FOODS, ...IRAQI_PLACES, ...IRAQI_CHARS, 'طيارة ورقية', 'مفتاح قديم', 'قهوة الصبح', 'كرة قدم'];
+
+  if (game.id === 'draw') {
+    const word = pickRandom(allWords);
+    stage.innerHTML = `
+      <h2 style="margin:0 0 6px;">${game.emoji} ${game.name}</h2>
+      <div class="choice-box">الكلمة السرية: <span style="color:var(--accent);">${word}</span></div>
+      ${timerHtml(game.sec)}
+      <div class="tool-row">
+        ${COLORS.map((c, idx) => `<button class="color-dot ${idx === 0 ? 'active' : ''}" style="background:${c}" onclick="setColor('${c}', this)"></button>`).join('')}
+        <button class="btn btn-ghost btn-sm" onclick="setSize(3)">رفيع</button>
+        <button class="btn btn-ghost btn-sm" onclick="setSize(6)">وسط</button>
+        <button class="btn btn-ghost btn-sm" onclick="setSize(12)">عريض</button>
+        <button class="btn btn-danger btn-sm" onclick="clearBoard()">مسح</button>
+      </div>
+      <canvas id="draw-board" class="board" width="560" height="300"></canvas>
+      <div style="text-align:center;margin-top:10px;">
+        <button class="btn btn-primary" onclick="openGame('draw')">🎲 كلمة جديدة</button>
+      </div>
+      ${winnerButtonsHtml()}
+    `;
+    initBoard();
+    startTimer(game.sec);
+    return;
+  }
+
+  if (game.id === 'letters') {
+    const letters = ['أ','ب','ت','ج','ح','د','ر','س','ش','ع','ف','ق','ك','ل','م','ن','هـ','و','ي'];
+    const ch = pickRandom(letters);
+    stage.innerHTML = `
+      <h2 style="margin:0 0 6px;">${game.emoji} ${game.name}</h2>
+      <div class="choice-box">الحرف المطلوب: <span style="font-size:2rem;color:var(--primary);">${ch}</span></div>
+      ${timerHtml(game.sec)}
+      <div style="text-align:center;">
+        <button class="btn btn-primary" onclick="openGame('letters')">🎲 حرف جديد</button>
+      </div>
+      ${winnerButtonsHtml()}
+    `;
+    startTimer(game.sec);
+    return;
+  }
+
+  if (game.id === 'headsup' || game.id === 'who') {
+    const item = pickRandom([...IRAQI_CHARS, ...IRAQI_FOODS, ...IRAQI_PLACES, 'بابا نويل', 'رائد فضاء', 'طبيب']);
+    stage.innerHTML = `
+      <h2 style="margin:0 0 6px;">${game.emoji} ${game.name}</h2>
+      <div class="choice-box">${item}</div>
+      ${timerHtml(game.sec)}
+      <div style="text-align:center;">
+        <button class="btn btn-primary" onclick="openGame('${game.id}')">🎲 بطاقة جديدة</button>
+      </div>
+      ${winnerButtonsHtml()}
+    `;
+    startTimer(game.sec);
+    return;
+  }
+
+  if (game.id === 'bara' || game.id === 'spy') {
+    const cat = pickRandom([
+      { label: 'أكلات عراقية', list: IRAQI_FOODS },
+      { label: 'مناطق ومعالم عراقية', list: IRAQI_PLACES },
+      { label: 'شخصيات', list: IRAQI_CHARS }
+    ]);
+    const secret = pickRandom(cat.list);
+    const outsider = pickRandom(state.players);
+    stage.innerHTML = `
+      <h2 style="margin:0 0 6px;">${game.emoji} ${game.name}</h2>
+      <p style="color:var(--muted);margin:0 0 10px;">الفئة: <strong>${cat.label}</strong> — مرروا الجهاز وكل لاعب يشوف دوره بالسر.</p>
+      <div class="chips">
+        ${state.players.map(p => {
+          const isOut = p.id === outsider.id;
+          const msg = isOut
+            ? (game.id === 'bara' ? 'أنت برا السالفة! حاول تموّه وما تنكشف.' : 'أنت المخفي! اسمع كلامهم وخمن الفئة.')
+            : `الكلمة السرية: ${secret}`;
+          return `<button class="btn btn-ghost btn-sm" onclick="openModal('${p.avatar}', '${esc(p.name)}', '${esc(msg)}')">${p.avatar} كشف دور ${esc(p.name)}</button>`;
+        }).join('')}
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary" onclick="openGame('${game.id}')">🔄 جولة جديدة</button>
+      </div>
+      ${winnerButtonsHtml()}
+    `;
+    return;
+  }
+
+  if (game.id === 'mafia') {
+    const shuffled = [...state.players].sort(() => Math.random() - 0.5);
+    const mafiaPlayer = shuffled[0];
+    stage.innerHTML = `
+      <h2 style="margin:0 0 6px;">${game.emoji} ${game.name}</h2>
+      <p style="color:var(--muted);margin:0 0 10px;">كل لاعب يضغط على اسمه ليعرف دوره سراً قبل بدء النقاش.</p>
+      <div class="chips">
+        ${state.players.map(p => {
+          const role = p.id === mafiaPlayer?.id ? '🕵️ أنت المافيا! حاول تقنع الكل إنك بريء.' : '👤 أنت مواطن، ركز بالنقاش واكشف المافيا.';
+          return `<button class="btn btn-ghost btn-sm" onclick="openModal('${p.avatar}', '${esc(p.name)}', '${esc(role)}')">${p.avatar} دور ${esc(p.name)}</button>`;
+        }).join('')}
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary" onclick="openGame('mafia')">🔄 توزيع أدوار جديد</button>
+      </div>
+      ${winnerButtonsHtml()}
+    `;
+    return;
+  }
+
+  const promptsByGame = {
+    bomb: [
+      'اذكر 3 أكلات عراقية خلال 5 ثواني!',
+      'اذكر 3 محافظات عراقية بدون تأخير!',
+      'قول اسم 3 فواكه تبدأ بحرف الميم!',
+      'اذكر شي موجود بالبيت ومهم بالصيف!'
+    ],
+    truth: [
+      'شنو أكثر موقف محرج صار وياك باللمة؟',
+      'لو عندك دقيقة تحجي بدون فلاتر، شنو تكول للي يمك؟',
+      'تحدي: قلّد صوت معلق رياضي لمدة 15 ثانية.',
+      'تحدي: احجي 3 جمل بدون ما تستخدم حرف الراء.'
+    ],
+    fast: [
+      'أول واحد يلمس شيء لونه أحمر يأخذ نقطة!',
+      'عد من 1 إلى 20 بأسرع ما يمكن بدون غلطة!',
+      'اذكر 5 أسماء أولاد بـ 7 ثواني!'
+    ],
+    story: [
+      'ابدأ القصة: «بالساعة 2 بالليل دك الباب على بيتنا في بغداد وطلع...»',
+      'ابدأ القصة: «اشترينا تذكرة سفر مفاجئة وما كنا نعرف وين رايحين...»'
+    ],
+    trivia: [
+      'ما هي المعلم التاريخي الشهير في سامراء المعروف بشكله الحلزوني؟ (ملوية سامراء)',
+      'من هو الشاعر العراقي الملقب بـ «المتنبي»؟ (أبو الطيب المتنبي)',
+      'ما هي أشهر أكلة بحرية عراقية تُشوى على نار الخشب؟ (المسكوف)'
+    ]
+  };
+
+  const list = promptsByGame[game.id] || ['جولة جديدة!'];
+  const currentPrompt = pickRandom(list);
+  stage.innerHTML = `
+    <h2 style="margin:0 0 6px;">${game.emoji} ${game.name}</h2>
+    <div class="choice-box">${currentPrompt}</div>
+    <div style="text-align:center;">
+      <button class="btn btn-primary" onclick="openGame('${game.id}')">🎲 سؤال / تحدي جديد</button>
+    </div>
+    ${winnerButtonsHtml()}
+  `;
+}
+
+function initBoard() {
+  const canvas = document.getElementById('draw-board');
+  if (!canvas) return;
+  drawCtx = canvas.getContext('2d');
+  drawCtx.lineCap = 'round';
+  drawCtx.lineJoin = 'round';
+  drawCtx.fillStyle = '#ffffff';
+  drawCtx.fillRect(0, 0, canvas.width, canvas.height);
+
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return {
+      x: (t.clientX - r.left) * (canvas.width / r.width),
+      y: (t.clientY - r.top) * (canvas.height / r.height)
+    };
+  }
+
+  canvas.onpointerdown = e => {
+    drawing = true;
+    const p = pos(e);
+    drawCtx.beginPath();
+    drawCtx.moveTo(p.x, p.y);
+  };
+  canvas.onpointermove = e => {
+    if (!drawing) return;
+    const p = pos(e);
+    drawCtx.strokeStyle = brushColor;
+    drawCtx.lineWidth = brushSize;
+    drawCtx.lineTo(p.x, p.y);
+    drawCtx.stroke();
+  };
+  window.addEventListener('pointerup', () => { drawing = false; });
+}
+
+function setColor(c, el) {
+  brushColor = c;
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+
+function setSize(s) {
+  brushSize = s;
+  beep(540, 0.05);
+}
+
+function clearBoard() {
+  if (!drawCtx) return;
+  drawCtx.fillStyle = '#ffffff';
+  drawCtx.fillRect(0, 0, 560, 300);
+}
+
+function esc(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+applyTheme();
+renderPlayers();
+renderGamesGrid();
+</script>
+</body>
+</html>
